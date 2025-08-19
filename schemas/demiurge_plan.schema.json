@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DemiurgePlan",
+  "type": "object",
+  "properties": {
+    "pass_target": { "type": "number", "enum": [0, 0.25, 0.5, 0.75, 1] },
+    "budget_ratio": { "type": "number", "minimum": 0, "maximum": 0.1 },
+    "allowed_files": { "type": "array", "items": { "type": "string" } },
+    "ops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["json_patch","anchor_replace","overlay_merge","pixel_patches"] },
+          "file": { "type": "string" },
+          "patch": { "type": "array" },
+          "anchor_start": { "type": "string" },
+          "anchor_end": { "type": "string" },
+          "text": { "type": "string" },
+          "merge": { "type": "object" },
+          "asset_name": { "type": "string" },
+          "patches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": { "type": "integer" },
+                "y": { "type": "integer" },
+                "color_index": { "type": "integer", "minimum": 0, "maximum": 31 }
+              },
+              "required": ["x","y","color_index"]
+            }
+          },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["type","file"]
+      }
+    }
+  },
+  "required": ["pass_target","budget_ratio","allowed_files","ops"]
+}

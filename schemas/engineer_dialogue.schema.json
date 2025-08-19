@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialogues",
+  "type": "object",
+  "properties": {
+    "dialogues": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "dialogue_id": { "type": "string" },
+          "title": { "type": "string" },
+          "nodes": {
+            "type": "array",
+            "minItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": { "type": "string" },
+                "speaker": { "type": "string" },
+                "text": { "type": "string" },
+                "requires_item_ids": { "type": "array", "items": { "type": "string" } },
+                "grants_item_ids": { "type": "array", "items": { "type": "string" } },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "stat": { "type": "string" },
+                      "dc": { "type": "integer" },
+                      "on_fail_to_id": { "type": "string" }
+                    },
+                    "required": ["stat","dc"]
+                  }
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "choice_text": { "type": "string" },
+                      "to_id": { "type": "string" },
+                      "tags": { "type": "array", "items": { "type": "string" } }
+                    },
+                    "required": ["choice_text","to_id"]
+                  }
+                }
+              },
+              "required": ["node_id","speaker","text"]
+            }
+          }
+        },
+        "required": ["dialogue_id","nodes"]
+      }
+    }
+  },
+  "required": ["dialogues"]
+}

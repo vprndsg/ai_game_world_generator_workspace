@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WorldSpec",
+  "type": "object",
+  "properties": {
+    "seed": { "type": "integer" },
+    "tile_size": { "enum": [16,32] },
+    "map": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer" },
+        "height": { "type": "integer" }
+      },
+      "required": ["width","height"]
+    },
+    "biomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "threshold_min": { "type": "number" },
+          "threshold_max": { "type": "number" }
+        },
+        "required": ["id","threshold_min","threshold_max"]
+      }
+    },
+    "noise": {
+      "type": "object",
+      "properties": {
+        "octaves": { "type": "integer" },
+        "frequency": { "type": "number" },
+        "gain": { "type": "number" },
+        "lacunarity": { "type": "number" },
+        "type": { "type": "string" }
+      },
+      "required": ["octaves","frequency","gain","lacunarity","type"]
+    },
+    "spawn_rules": { "type": "object" },
+    "tile_families": { "type": ["object","null"] },
+    "biome_set": { "type": ["array","null"] }
+  },
+  "required": ["seed","tile_size","map","biomes","noise","spawn_rules"]
+}
